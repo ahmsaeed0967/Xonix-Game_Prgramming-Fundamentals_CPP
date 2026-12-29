@@ -2,6 +2,10 @@
 
 A fully playable recreation of the classic Xonix arcade game, built as my **Programming Fundamentals** semester project at FAST NUCES. No OOP, no game engine — just structured C++, procedural logic, and a 2D array as the game world.
 
+![Gameplay demo](docs/demo.gif)
+
+[Watch the full demo video](docs/demo.mp4) (69 seconds, no sound)
+
 ---
 
 ## 🎮 What Is Xonix?
@@ -73,7 +77,7 @@ XonixGame/
 │   ├── tiles.png           # Wall, trail, and player sprites
 │   ├── enemy.png           # Enemy sprite
 │   └── gameover.png        # Game over overlay
-├── LemonMilk.otf           # Game font
+├── LemonMilk.otf           # Game font (not included, see Build & Run)
 ├── playermoved.wav         # Sound: player movement
 ├── completedmove.wav       # Sound: area captured
 ├── gameover.wav            # Sound: game over
@@ -87,29 +91,24 @@ XonixGame/
 | **Activate Power-Up** | <kbd>P</kbd> | <kbd>O</kbd> |
 | **Pause Menu** | <kbd>Escape</kbd> | — |
 
-## ⚙️ Build & Run (Linux & Ubuntu Setup)
+## ⚙️ Build & Run (Ubuntu)
 
-This project uses CMake configuration for reliable linking. Follow these simple steps in your terminal to build and run the game:
-
-###  ✅ Install Dependencies, then compile and run
 ```bash
-# Update packages and install compiler essentials + SFML development kits
-sudo apt update
-sudo apt install cmake build-essential libsfml-dev
+sudo apt install g++ libsfml-dev
+git clone https://github.com/ahmsaeed0967/Xonix-Game_Prgramming-Fundamentals_CPP.git
+cd Xonix-Game_Prgramming-Fundamentals_CPP
+g++ main.cpp -o XonixGame -lsfml-graphics -lsfml-window -lsfml-system -lsfml-audio
+```
 
-### - Compile & Execute via CMake
+The game loads a font named `LemonMilk.otf`, which is not in this repository. Put that font in the project folder, or copy any other font there under the same name:
 
-1️⃣ Generate and enter the build directory:
-mkdir build
-cd build
-
-2️⃣ Configure the project configurations and compile the files:
- cmake ..
- make
-
-3️⃣ Execute the generated game engine binary directly from your terminal:
+```bash
+cp /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf LemonMilk.otf
 ./XonixGame
 ```
+
+The code uses SFML 2. It was checked with SFML 2.6.1 on Ubuntu 24.04.
+
 ## 📌 Context 
 
 > 🏫 **Institutional Framework:** This repository features a semester project developed for the **Programming Fundamentals (PF)** course at **FAST NUCES, Islamabad Campus**.
